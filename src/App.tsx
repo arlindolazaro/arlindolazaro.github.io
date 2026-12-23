@@ -1,56 +1,30 @@
-import { useEffect, useRef, useState } from 'react';
-import { Home } from './pages/Home';
+import { useEffect } from 'react';
 import Preloader from './components/common/Preloader';
+import { Home } from './pages/Home';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
-import { PRELOADER_DURATION_MS } from './lib/constants';
+
+const trackSpotlight = (e: PointerEvent) => {
+  const card = (e.target as Element).closest<HTMLElement>('.spotlight');
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--x', `${e.clientX - r.left}px`);
+  card.style.setProperty('--y', `${e.clientY - r.top}px`);
+};
 
 const App = () => {
-  const [loading, setLoading] = useState(true);
-  const [exiting, setExiting] = useState(false);
-  const startRef = useRef<number | null>(null);
-  const remainingRef = useRef<number | null>(null);
-  const exitRef = useRef<number | null>(null);
-
   useEffect(() => {
-    startRef.current = performance.now();
-
-    const clearAll = () => {
-      if (remainingRef.current) clearTimeout(remainingRef.current);
-      if (exitRef.current) clearTimeout(exitRef.current);
-    };
-
-    const triggerExit = () => {
-      const elapsed = performance.now() - (startRef.current ?? 0);
-      const remaining = Math.max(0, PRELOADER_DURATION_MS - elapsed);
-      remainingRef.current = window.setTimeout(() => {
-        setExiting(true);
-        exitRef.current = window.setTimeout(() => setLoading(false), 420);
-      }, remaining);
-    };
-
-    if (document.readyState === 'complete') {
-      triggerExit();
-      return clearAll;
-    }
-
-    const onLoad = () => { window.removeEventListener('load', onLoad); triggerExit(); };
-    window.addEventListener('load', onLoad);
-    const fallback = window.setTimeout(triggerExit, PRELOADER_DURATION_MS + 1000);
-
-    return () => {
-      window.removeEventListener('load', onLoad);
-      clearAll();
-      clearTimeout(fallback);
-    };
+    document.addEventListener('pointermove', trackSpotlight, { passive: true });
+    return () => document.removeEventListener('pointermove', trackSpotlight);
   }, []);
 
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        {loading ? <Preloader exiting={exiting} /> : <Home />}
-      </LanguageProvider>
-    </ThemeProvider>
+  <ThemeProvider>
+    <LanguageProvider>
+      <Preloader />
+      <Home />
+    </LanguageProvider>
+  </ThemeProvider>
   );
 };
 

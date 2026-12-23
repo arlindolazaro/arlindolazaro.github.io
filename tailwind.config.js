@@ -6,9 +6,9 @@ module.exports = {
     extend: {
       colors: {
         lime: {
-          DEFAULT: '#a8e063',
-          light: '#c5f135',
-          dark: '#6abf1f',
+          DEFAULT: '#3ba7dc',
+          light: '#7cc8ea',
+          dark: '#0a5c8f',
         },
       },
       fontFamily: {

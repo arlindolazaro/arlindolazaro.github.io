@@ -1,4 +1,6 @@
 import { lazy, Suspense } from 'react';
+import { MotionConfig, motion, useScroll } from 'framer-motion';
+import CommandPalette from '../components/common/CommandPalette';
 import Header from '../components/sections/Header/Header';
 
 // Lazy load de todas as secções (não carregam até serem necessárias)
@@ -16,12 +18,17 @@ const Footer = lazy(() => import('../components/sections/Footer/Footer'));
 // Fallback mínimo entre secções durante carregamento
 const SectionLoader = () => (
   <div className="w-full py-20 flex items-center justify-center">
-    <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+    <div className="w-8 h-8 border-2 border-[var(--lime)] border-t-transparent rounded-full animate-spin" />
   </div>
 );
 
-export const Home = () => (
-  <main className="bg-black text-white overflow-x-hidden">
+export const Home = () => {
+  const { scrollYProgress } = useScroll();
+  return (
+  <MotionConfig reducedMotion="user">
+  <motion.div aria-hidden className="fixed top-0 inset-x-0 h-[3px] bg-[var(--lime)] origin-left z-[60]" style={{ scaleX: scrollYProgress }} />
+  <CommandPalette />
+  <main className="bg-[var(--black)] text-[var(--text)] overflow-x-hidden">
     <Header />
     <Suspense fallback={null}>
       <Hero />
@@ -54,4 +61,6 @@ export const Home = () => (
       <Footer />
     </Suspense>
   </main>
-);
+  </MotionConfig>
+  );
+};

@@ -28,10 +28,7 @@ const Header = () => {
     setMenuOpen(false);
     setManualActive(path);
     const section = document.querySelector(path);
-    const header = document.querySelector('header');
-    if (!section || !header) return;
-    const top = section.getBoundingClientRect().top + window.pageYOffset - header.clientHeight - 8;
-    window.scrollTo({ top, behavior: 'smooth' });
+    section?.scrollIntoView({ behavior: 'smooth' });
     window.setTimeout(() => setManualActive(null), 700);
   }, []);
 
@@ -90,8 +87,8 @@ const Header = () => {
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             className={`px-5 py-2 rounded-full text-sm font-semibold tracking-widest uppercase transition-all duration-200 ${menuOpen
-              ? 'bg-[var(--lime)] text-black'
-              : 'bg-[var(--border)] text-[var(--text)] hover:bg-[var(--lime)] hover:text-black'
+              ? 'bg-[var(--lime)] text-[var(--on-accent)]'
+              : 'bg-[var(--border)] text-[var(--text)] hover:bg-[var(--lime)] hover:text-[var(--on-accent)]'
               }`}
           >
             {menuOpen ? 'FECHAR' : 'MENU'}

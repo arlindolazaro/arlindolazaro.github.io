@@ -7,12 +7,7 @@ const ScrollHint = ({ className = '' }: { className?: string }) => {
   const { t } = useTranslation();
 
   const handleClick = () => {
-    const next = document.querySelector('#about');
-    if (!next) return;
-    const header = document.querySelector('header');
-    const offset = header ? header.clientHeight + 8 : 0;
-    const top = next.getBoundingClientRect().top + window.pageYOffset - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
+    document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -52,6 +47,11 @@ export const Hero = () => {
   return (
     <section
       id="home"
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }}
       className="relative min-h-screen flex items-center bg-[var(--black)] overflow-hidden pb-16 sm:pb-0"
     >
       <div
@@ -63,6 +63,11 @@ export const Hero = () => {
         }}
       />
 
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none opacity-20"
+        style={{ background: 'radial-gradient(400px circle at var(--mx, 70%) var(--my, 40%), var(--lime), transparent 70%)' }}
+      />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--lime)]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="container mx-auto px-6 pt-24 pb-16 relative z-10">
@@ -103,8 +108,9 @@ export const Hero = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
             >
-              {t('hero.role')} —{' '}
-              <span className="accent-italic text-[var(--lime)]">Full-Stack</span>
+              {t('hero.role').split(/(Full-Stack)/).map((part, i) =>
+                i === 1 ? <span key={i} className="accent-italic text-[var(--lime)]">{part}</span> : part,
+              )}
             </motion.p>
 
             <motion.div
@@ -134,7 +140,7 @@ export const Hero = () => {
                   src="/images/perfil.webp"
                   alt="Arlindo Cau"
                   onError={() => setImgOk(false)}
-                  className="relative z-10 w-64 h-80 sm:w-80 sm:h-96 object-cover rounded-2xl grayscale"
+                  className="relative z-10 w-64 h-80 sm:w-80 sm:h-96 object-cover rounded-2xl grayscale hover:grayscale-0 transition-[filter] duration-500"
                 />
               ) : (
                 <div className="relative z-10 w-64 h-80 sm:w-80 sm:h-96 rounded-2xl bg-[var(--surface)] flex items-center justify-center">
@@ -145,9 +151,9 @@ export const Hero = () => {
               <motion.div
                 animate={{ y: [-6, 6, -6] }}
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -left-6 top-8 z-20 bg-[var(--lime)] text-black px-4 py-2 rounded-full text-xs font-bold shadow-lg"
+                className="absolute -left-6 top-8 z-20 bg-[var(--lime)] text-[var(--on-accent)] px-4 py-2 rounded-full text-xs font-bold shadow-lg"
               >
-                3+ Anos
+                {t('hero.experienceBadge')}
               </motion.div>
 
               <motion.div

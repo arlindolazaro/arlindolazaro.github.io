@@ -26,7 +26,7 @@ const ContactInfo = () => {
             </div>
             <div>
               <p className="text-[var(--muted)] text-xs uppercase tracking-wider mb-0.5">{item.label}</p>
-              <p className="text-white text-sm font-medium">{item.value}</p>
+              <p className="text-[var(--text)] text-sm font-medium break-all">{item.value}</p>
             </div>
           </div>
         ))}
@@ -46,7 +46,7 @@ const ContactInfo = () => {
 
       {/* CTA box */}
       <div className="bg-[var(--lime)] rounded-2xl p-6">
-        <p className="text-black font-black text-xl leading-tight">
+        <p className="text-[var(--on-accent)] font-black text-xl leading-tight">
           You've got the <span className="font-serif italic">ideas.</span><br />
           I've got the <span className="font-serif italic">skills.</span><br />
           Let's team up! 🌍

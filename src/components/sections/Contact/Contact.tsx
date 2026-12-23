@@ -25,7 +25,7 @@ const Contact = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          08 — {t('contact.title')}
+          08 / {t('contact.title')}
         </motion.p>
 
         <motion.h2

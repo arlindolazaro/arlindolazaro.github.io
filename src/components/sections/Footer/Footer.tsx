@@ -56,7 +56,7 @@ const Footer = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
               whileHover={{ scale: 1.03 }}
-              className="group shrink-0 inline-flex items-center gap-3 rounded-full bg-[var(--lime)] px-8 py-4 text-sm font-bold uppercase tracking-wider text-black hover:brightness-110 transition-all duration-200 w-fit"
+              className="group shrink-0 inline-flex items-center gap-3 rounded-full bg-[var(--lime)] px-8 py-4 text-sm font-bold uppercase tracking-wider text-[var(--on-accent)] hover:brightness-110 transition-all duration-200 w-fit"
             >
               {t('hero.contactMe')}
               <span className="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center group-hover:translate-x-1 transition-transform">
@@ -69,9 +69,7 @@ const Footer = () => {
         <div className="py-12 grid grid-cols-2 sm:grid-cols-4 gap-8">
           <div className="col-span-2 sm:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-[var(--lime)] rounded-md flex items-center justify-center">
-                <span className="text-black font-black text-xs">AC</span>
-              </div>
+              <img src="/logo.png" alt="Logo Arlindo Cau" className="w-8 h-8 rounded-full object-cover" />
 
               <span className="text-[var(--text)] font-bold text-sm">
                 Arlindo Cau
@@ -79,7 +77,7 @@ const Footer = () => {
             </div>
 
             <p className="text-[var(--muted)] text-sm leading-relaxed max-w-[200px]">
-              {t('hero.role')} — Full-Stack
+              {t('hero.role')}
             </p>
           </div>
 
@@ -125,7 +123,7 @@ const Footer = () => {
 
         <div className="py-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[var(--muted)] text-xs">
-            © {new Date().getFullYear()} Arlindo Cau — {t('footer.rights')}
+            © {new Date().getFullYear()} Arlindo Cau · {t('footer.rights')}
           </p>
 
           <motion.button

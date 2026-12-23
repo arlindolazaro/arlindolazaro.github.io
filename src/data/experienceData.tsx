@@ -17,7 +17,7 @@ export const experiences: ExperienceItem[] = [
       en: 'Systems Developer',
     },
     company: 'Tixa Transportes',
-    period: 'Jan 2024 – Jul 2025',
+    period: 'Jan 2024 - Jul 2026',
     location: {
       pt: 'Maputo, Moçambique',
       en: 'Maputo, Mozambique',
@@ -25,16 +25,14 @@ export const experiences: ExperienceItem[] = [
     type: 'work',
     responsibilities: {
       pt: [
-        'Desenvolvimento e optimização de APIs e interfaces web, melhorando a eficiência dos sistemas internos.',
-        'Implementação de soluções backend e frontend alinhadas às necessidades do negócio.',
-        'Colaboração com equipas multifuncionais em ambiente ágil para entrega contínua de funcionalidades.',
-        'Documentação técnica de processos e sistemas, facilitando manutenção e escalabilidade.',
+        'Desenvolvimento e optimização de APIs e interfaces web em sistemas empresariais usados por mais de 30 pessoas, aumentando a eficiência do sistema em 20%.',
+        'Levantamento de requisitos, implementação e validação de funcionalidades em mais de 10 projectos, entregues dentro do prazo.',
+        'Documentação técnica e suporte à manutenção e evolução das aplicações.',
       ],
       en: [
-        'Development and optimization of APIs and web interfaces, improving internal systems efficiency.',
-        'Implementation of backend and frontend solutions aligned with business needs.',
-        'Collaboration with cross-functional teams in an agile environment for continuous feature delivery.',
-        'Technical documentation of processes and systems, facilitating maintenance and scalability.',
+        'Developed and optimised APIs and web interfaces in business systems used by more than 30 people, increasing system efficiency by 20%.',
+        'Requirements gathering, implementation and validation of features in more than 10 projects, delivered on time.',
+        'Technical documentation and support for maintenance and evolution of the applications.',
       ],
     },
     techStack: [

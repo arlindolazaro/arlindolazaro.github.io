@@ -21,7 +21,7 @@ const CertificateCard = ({
       transition={{ type: 'spring', stiffness: 260, damping: 20 }}
       className="group relative cursor-pointer bg-[var(--surface)] border border-[var(--border)] rounded-xl overflow-hidden
                  hover:border-[var(--lime)]/50 transition-colors duration-300
-                 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]"
+                 hover:shadow-[0_0_30px_rgba(56, 163, 216,0.15)]"
     >
       <span className="absolute top-2 left-2 z-10 text-[9px] font-mono text-[var(--lime)] bg-[var(--black)]/70 border border-[var(--lime)]/20 rounded-full px-2 py-0.5">
         {String(index + 1).padStart(2, '0')}
@@ -39,7 +39,7 @@ const CertificateCard = ({
           <span
             className="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0
                        transition-all duration-300 flex items-center gap-2
-                       bg-[var(--lime)] text-black text-[11px] font-semibold uppercase tracking-wide
+                       bg-[var(--lime)] text-[var(--on-accent)] text-[11px] font-semibold uppercase tracking-wide
                        px-3 py-1.5 rounded-full"
           >
             <FaExpand className="text-[10px]" />
@@ -49,7 +49,7 @@ const CertificateCard = ({
       </div>
 
       <div className="p-3 border-t border-[var(--border)] group-hover:border-[var(--lime)]/20 transition-colors duration-300">
-        <p className="text-xs text-[var(--muted)] group-hover:text-[var(--text)] leading-snug line-clamp-2 transition-colors duration-300">
+        <p className="text-xs text-[var(--muted)] group-hover:text-[var(--text)] leading-snug transition-colors duration-300">
           {t(cert.titleKey)}
         </p>
       </div>

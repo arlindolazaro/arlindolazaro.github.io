@@ -16,7 +16,7 @@ const Services = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          02 — {t('services.title')}
+          02 / {t('services.title')}
         </motion.p>
 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-16">

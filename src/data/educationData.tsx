@@ -19,7 +19,7 @@ export const education: EducationItem[] = [
       en: 'Bachelor in Information Systems and Technologies Engineering',
     },
     institution: 'Universidade Joaquim Chissano',
-    period: '2026',
+    period: '2022 - Presente',
     location: {
       pt: 'Maputo, Moçambique',
       en: 'Maputo, Mozambique',
@@ -36,15 +36,15 @@ export const education: EducationItem[] = [
       'Databases',
       'UML Modeling',
     ],
-    status: 'completed',
+    status: 'in-progress',
   },
   {
     degree: {
-      pt: 'Sistemas Informáticos & Programação Web',
-      en: 'Computer Systems & Web Programming',
+      pt: 'Sistemas Informáticos, Reparação de Computadores, Programação e Administração de Redes',
+      en: 'Computer Systems, Computer Repair, Programming and Network Administration',
     },
     institution: 'UNITEC Academy',
-    period: '2021',
+    period: '2022',
     location: {
       pt: 'Maputo, Moçambique',
       en: 'Maputo, Mozambique',

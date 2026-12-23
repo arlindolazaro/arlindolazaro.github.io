@@ -15,7 +15,7 @@ export const Experience = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          03 — {t('experience.title')}
+          03 / {t('experience.title')}
         </motion.p>
         <motion.h2
           className="text-4xl sm:text-6xl font-black text-[var(--text)] mb-4"

@@ -1,32 +1,10 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FaPaperPlane, FaCheck } from 'react-icons/fa';
+import { sendContact } from '../../../lib/sendContact';
 
-const SuccessPopup = ({ message }: { message: string }) => (
-  <motion.div
-    initial={{ opacity: 0, y: -10 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -10 }}
-    className="absolute top-4 right-4 bg-[var(--surface)] border border-[var(--lime)]/30
-               rounded-xl px-5 py-4 flex items-center gap-3 shadow-lg z-10"
-  >
-    <FaCheck className="text-[var(--lime)]" />
-    <span className="text-sm text-[var(--text)]">{message}</span>
-  </motion.div>
-);
-
-const ErrorPopup = ({ message }: { message: string }) => (
-  <motion.div
-    initial={{ opacity: 0, y: -10 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -10 }}
-    className="absolute top-4 right-4 bg-[var(--surface)] border border-red-500/30
-               rounded-xl px-5 py-4 flex items-center gap-3 shadow-lg z-10"
-  >
-    <span className="text-sm text-red-400">{message}</span>
-  </motion.div>
-);
+const EMPTY = { name: '', email: '', message: '', honey: '' };
 
 const FloatingInput = ({
   id,
@@ -74,51 +52,38 @@ const FloatingInput = ({
 const ContactForm = () => {
   const { t } = useTranslation();
   const uid = useId();
-  const [data, setData] = useState({ name: '', email: '', message: '', honey: '' });
-  const [sending, setSending] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [data, setData] = useState(EMPTY);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'invalid'>('idle');
+  const failed = useRef<typeof EMPTY | null>(null);
+  const sending = status === 'sending';
   const [msgFocused, setMsgFocused] = useState(false);
 
   const MAX_MESSAGE = 500;
   const msgActive = msgFocused || data.message.length > 0;
 
+  // Feedback imediato: o FormSubmit pode demorar, por isso o envio segue em segundo plano.
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (data.honey) return;
-    setSending(true);
+    if (status === 'sending' || data.honey) return;
+    const sent = { name: data.name.trim(), email: data.email.trim(), message: data.message.trim(), honey: '' };
+    if (!sent.name || !sent.email || !sent.message) return setStatus('invalid');
 
+    setStatus('sending');
+    setData(EMPTY);
+    failed.current = sent;
     try {
-      const response = await fetch('https://formsubmit.co/ajax/arlindolazaro202@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          message: data.message,
-          _honey: data.honey,
-        }),
-      });
-
-      if (!response.ok) throw new Error('Network error');
-
-      const result = await response.json();
-      if (result.success === 'true' || result.success === true) {
-        setSuccess(true);
-        setData({ name: '', email: '', message: '', honey: '' });
-      } else {
-        throw new Error('Unexpected result');
-      }
+      setStatus((await sendContact(sent)) ? 'sent' : 'error');
     } catch {
-      setError(t('contact.errorMsg'));
-    } finally {
-      setSending(false);
-      setTimeout(() => {
-        setSuccess(false);
-        setError(null);
-      }, 3000);
+      setStatus('error');
     }
   };
+
+  // Se falhar, devolve o texto ao formulário (sem apagar algo novo que já tenha sido escrito).
+  useEffect(() => {
+    if (status !== 'error' || !failed.current) return;
+    const previous = failed.current;
+    setData((d) => (d.name || d.email || d.message ? d : previous));
+  }, [status]);
 
   return (
     <motion.div
@@ -127,11 +92,6 @@ const ContactForm = () => {
       viewport={{ once: true }}
       className="relative"
     >
-      <AnimatePresence>
-        {success && <SuccessPopup message={t('contact.successMsg')} />}
-        {error && <ErrorPopup message={error} />}
-      </AnimatePresence>
-
       <form
         onSubmit={submit}
         className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 sm:space-y-6 transition-all duration-300"
@@ -191,12 +151,30 @@ const ContactForm = () => {
           </span>
         </div>
 
+        <div role="status" aria-live="polite" className="text-sm empty:hidden">
+          {(status === 'sending' || status === 'sent') && (
+            <p className="flex items-center gap-2 text-[var(--text)]">
+              <FaCheck className="text-[var(--lime)]" />
+              {t(status === 'sent' ? 'contact.successMsg' : 'contact.queuedMsg')}
+            </p>
+          )}
+          {status === 'invalid' && <p className="text-red-500">{t('contact.invalidMsg')}</p>}
+          {status === 'error' && (
+            <p className="text-red-500">
+              {t('contact.errorMsg')}{' '}
+              <a className="underline font-semibold" href="mailto:arlindolazaro202@gmail.com">
+                {t('contact.mailFallback')}
+              </a>
+            </p>
+          )}
+        </div>
+
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
           disabled={sending}
           className="relative w-full overflow-hidden flex items-center justify-center gap-3
-                     bg-[var(--lime)] text-black py-4 rounded-xl font-semibold uppercase tracking-wide
+                     bg-[var(--lime)] text-[var(--on-accent)] py-4 rounded-xl font-semibold uppercase tracking-wide
                      hover:brightness-110
                      disabled:opacity-70 transition-all duration-300"
         >

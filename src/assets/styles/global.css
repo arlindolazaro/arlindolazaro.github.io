@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --lime: #a8e063;
+  --lime: #3ba7dc;
+  --on-accent: #04121f;
   --black: #0a0a0a;
   --surface: #111111;
   --border: #1f1f1f;
@@ -13,6 +14,8 @@
 
 /* Tema claro — sobrepõe as variáveis quando .dark NÃO está no <html> */
 html:not(.dark) {
+  --lime: #0a5c8f;
+  --on-accent: #ffffff;
   --black: #fafafa;
   --surface: #ffffff;
   --border: #e5e5e5;
@@ -113,3 +116,20 @@ button {
 .delay-4000 {
   animation-delay: 4s;
 }
+/* Luz que acompanha o cursor dentro do cartão */
+.spotlight { position: relative; }
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgb(56 163 216 / 0.16), transparent 70%);
+}
+.spotlight:hover::after { opacity: 1; }
+
+/* Cada secção começa logo abaixo do cabeçalho: compensa o espaçamento superior (py-24 / py-28) */
+section[id] { scroll-margin-top: 0.5rem; }
+section#education { scroll-margin-top: -0.5rem; }

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaLock } from 'react-icons/fa';
 import type { Project } from '../../../data/projectData';
 
 interface Props { project: Project; large?: boolean; }
@@ -13,7 +13,7 @@ export const ProjectCard = ({ project, large }: Props) => {
     <motion.article
       whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-      className={`group relative bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden
+      className={`spotlight group relative bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden
                   hover:border-[var(--lime)]/40 transition-colors duration-300
                   ${large ? 'lg:grid lg:grid-cols-2' : 'flex flex-col h-full'}`}
     >
@@ -23,7 +23,7 @@ export const ProjectCard = ({ project, large }: Props) => {
             src={project.image}
             alt={t(project.titleKey)}
             loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
           />
           {/* Overlay escuro intencional para legibilidade dos badges sobre a imagem, em ambos os temas */}
           <div className={`absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent ${large ? 'lg:bg-gradient-to-r lg:from-black/60 lg:via-transparent lg:to-transparent' : ''}`} />
@@ -72,7 +72,7 @@ export const ProjectCard = ({ project, large }: Props) => {
             {t(project.titleKey)}
           </h3>
           {project.featured && !hasImage && (
-            <span className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-[var(--lime)] text-black rounded-full whitespace-nowrap">
+            <span className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-[var(--lime)] text-[var(--on-accent)] rounded-full whitespace-nowrap">
               {t('projects.featured')}
             </span>
           )}
@@ -91,20 +91,28 @@ export const ProjectCard = ({ project, large }: Props) => {
         </div>
 
         <div className="flex gap-3 mt-auto">
-          <a
+          {project.private && (
+            <a
+              href="#contact"
+              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[var(--lime)] text-[var(--on-accent)] text-xs font-bold hover:brightness-110 transition-all"
+            >
+              <FaLock /> {t('projects.onRequest')}
+            </a>
+          )}
+          {project.githubUrl && <a
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--lime)]/40 text-xs font-medium transition-colors"
           >
             <FaGithub /> {t('projects.code')}
-          </a>
+          </a>}
           {project.demoUrl && (
             <a
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[var(--lime)] text-black text-xs font-bold hover:brightness-110 transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[var(--lime)] text-[var(--on-accent)] text-xs font-bold hover:brightness-110 transition-colors"
             >
               <FaExternalLinkAlt /> Demo
             </a>

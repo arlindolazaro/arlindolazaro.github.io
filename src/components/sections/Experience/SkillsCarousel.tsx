@@ -32,7 +32,7 @@ const SkillsCarousel = () => {
               "
               style={{
                 boxShadow: isActive
-                  ? '0 0 45px rgba(168,224,99,0.35)'
+                  ? '0 0 45px rgba(56, 163, 216,0.35)'
                   : '0 0 25px rgba(0,0,0,0.25)',
               }}
             >

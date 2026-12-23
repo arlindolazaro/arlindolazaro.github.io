@@ -1,4 +1,4 @@
-import { FaCode, FaCogs, FaPaintBrush, FaLightbulb, FaMobileAlt, FaServer } from 'react-icons/fa';
+import { FaCode, FaCogs, FaPaintBrush, FaLightbulb, FaMobileAlt, FaServer, FaProjectDiagram, FaTools } from 'react-icons/fa';
 import type { ReactNode } from 'react';
 
 export type ServiceType = {
@@ -40,5 +40,15 @@ export const services: ServiceType[] = [
     titleKey: 'services.items.devops.title',
     descriptionKey: 'services.items.devops.description',
     icon: <FaServer className={iconClass} />,
+  },
+  {
+    titleKey: 'services.items.analysis.title',
+    descriptionKey: 'services.items.analysis.description',
+    icon: <FaProjectDiagram className={iconClass} />,
+  },
+  {
+    titleKey: 'services.items.support.title',
+    descriptionKey: 'services.items.support.description',
+    icon: <FaTools className={iconClass} />,
   },
 ];

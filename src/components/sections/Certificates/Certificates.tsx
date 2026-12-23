@@ -29,7 +29,7 @@ const Certificates = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            07 — {t('certificates.title')}
+            07 / {t('certificates.title')}
           </motion.p>
           <div className="h-px flex-1 bg-gradient-to-r from-[var(--lime)]/40 to-transparent" />
           <span className="text-[var(--muted)] text-xs font-mono">
@@ -82,7 +82,7 @@ const Certificates = () => {
             >
               <div className="flex justify-between items-center mb-4 gap-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="shrink-0 text-[10px] font-mono text-black bg-[var(--lime)] rounded-full px-2 py-1">
+                  <span className="shrink-0 text-[10px] font-mono text-[var(--on-accent)] bg-[var(--lime)] rounded-full px-2 py-1">
                     {String(index + 1).padStart(2, '0')} / {String(certificatesData.length).padStart(2, '0')}
                   </span>
                   <h3 className="text-[var(--text)] font-bold truncate">{t(selected.titleKey)}</h3>
@@ -90,7 +90,7 @@ const Certificates = () => {
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="shrink-0 w-8 h-8 rounded-full border border-[var(--border)] text-[var(--muted)] hover:text-black hover:bg-[var(--lime)] hover:border-[var(--lime)] transition-colors flex items-center justify-center text-sm"
+                  className="shrink-0 w-8 h-8 rounded-full border border-[var(--border)] text-[var(--muted)] hover:text-[var(--on-accent)] hover:bg-[var(--lime)] hover:border-[var(--lime)] transition-colors flex items-center justify-center text-sm"
                 >
                   ✕
                 </button>

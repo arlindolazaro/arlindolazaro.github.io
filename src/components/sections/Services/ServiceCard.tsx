@@ -28,7 +28,7 @@ const ServiceCard = ({ service, index }: Props) => {
   const spotlightY = useTransform(mouseY, [-0.5, 0.5], ['0%', '100%']);
   const spotlightBg = useTransform(
     [spotlightX, spotlightY],
-    ([x, y]) => `radial-gradient(280px circle at ${x} ${y}, rgba(168,224,99,0.14), transparent 70%)`
+    ([x, y]) => `radial-gradient(280px circle at ${x} ${y}, rgba(56, 163, 216,0.14), transparent 70%)`
   );
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -73,7 +73,7 @@ const ServiceCard = ({ service, index }: Props) => {
       )}
 
       <div
-        className="w-12 h-12 rounded-xl bg-[var(--lime)]/10 border border-[var(--lime)]/20 flex items-center justify-center text-[var(--lime)] text-xl mb-5 group-hover:bg-[var(--lime)] group-hover:text-black transition-colors duration-300"
+        className="w-12 h-12 rounded-xl bg-[var(--lime)]/10 border border-[var(--lime)]/20 flex items-center justify-center text-[var(--lime)] text-xl mb-5 group-hover:bg-[var(--lime)] group-hover:text-[var(--on-accent)] transition-colors duration-300"
         style={{ transform: 'translateZ(36px)' }}
       >
         {service.icon}

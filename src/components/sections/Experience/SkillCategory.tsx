@@ -48,7 +48,7 @@ export const Skills = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          05 — {t('skills.title')}
+          05 / {t('skills.title')}
         </motion.p>
 
         <motion.h2

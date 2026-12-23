@@ -1,142 +1,187 @@
 {
-    "hero": {
-        "greeting": "Hi, I'm",
-        "role": "Web Developer",
-        "scrollMore": "Learn more",
-        "contactMe": "Contact me",
-        "downloadCV": "Download CV"
+  "hero": {
+    "greeting": "Hi, I'm",
+    "role": "Software Engineer · Full-Stack Developer",
+    "scrollMore": "Learn more",
+    "contactMe": "Contact me",
+    "downloadCV": "Download CV",
+    "experienceBadge": "2+ Years"
+  },
+  "about": {
+    "title": "About Me",
+    "paragraph1": "I'm a Software Engineer and Full-Stack Developer with over 2 years of experience building complete solutions, from robust APIs to modern, responsive interfaces.",
+    "paragraph2": "I work with PHP, TypeScript, Java, Spring Boot and React. I'm currently deepening my knowledge in Cybersecurity and Machine Learning.",
+    "statsExperience": "Years of Experience",
+    "statsProjects": "Projects Delivered",
+    "statsClients": "Clients",
+    "deliverTitle": "What I deliver",
+    "deliver1": "Scalable and secure web applications",
+    "deliver2": "Well-documented and tested APIs",
+    "deliver3": "Interfaces focused on usability and performance"
+  },
+  "experience": {
+    "title": "Professional Experience",
+    "subtitle": "Hands-on experience in systems development, aligned with real business needs.",
+    "tixaCategory": "Transport & Logistics"
+  },
+  "education": {
+    "title": "Education & Training",
+    "subtitle": "Solid technical foundation for building modern, scalable, future-driven solutions.",
+    "statusCompleted": "COMPLETED",
+    "statusInProgress": "IN PROGRESS",
+    "statusOngoing": "ONGOING"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "certificates": "Certificates",
+    "projects": "Projects",
+    "experience": "Experience",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "skills": {
+    "title": "Skills & Expertise",
+    "subtitle": "Technologies applied in modern, secure and scalable systems.",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Projects focused on solid architecture, security and modern experience.",
+    "featured": "Featured",
+    "code": "Code",
+    "git": "Git",
+    "items": {
+      "examSimulator": {
+        "title": "DriveTest: Driving Exam Simulator",
+        "description": "Interactive platform to prepare for the driving theory exam, featuring real practice questions, instant feedback and candidate progress tracking."
+      },
+      "secureMessaging": {
+        "title": "🔐 SecureMessaging",
+        "description": "Fullstack application for secure messaging with hybrid encryption (RSA + AES), JWT authentication and X.509 certificate validation."
+      },
+      "newsSystem": {
+        "title": "News Management API",
+        "description": "Spring Boot REST API for news, categories, comments and reactions, with JWT authentication, access roles and MySQL."
+      },
+      "ecommerce": {
+        "title": "Electronics Store",
+        "description": "E-commerce platform with cart, checkout and admin dashboard."
+      },
+      "sigep": {
+        "title": "SIGEP: School Management System",
+        "description": "Students, tuition fees and receipts in one place: M-Pesa, e-Mola or cash payments, PDF receipts, reports, role-based access and two-step verification."
+      },
+      "vestpro": {
+        "title": "VestPro",
+        "description": "Point of sale and stock management for clothing and perfume shops, with Manager and Seller roles, sales reports and a local database."
+      },
+      "pdfOcr": {
+        "title": "PDF OCR to Word",
+        "description": "Desktop app that converts scanned PDFs into Word documents, using Portuguese OCR."
+      },
+      "eventHub": {
+        "title": "TicketFlow",
+        "description": "React and TypeScript frontend to browse events, register attendees and manage events as an organiser, consuming an HTTP API."
+      }
     },
-    "about": {
-        "title": "About Me",
-        "paragraph1": "I'm a Web Developer with over 3 years of experience building complete solutions, from robust APIs to modern, responsive interfaces.",
-        "paragraph2": "I work with PHP, TypeScript, Java, Spring Boot and React. I'm currently deepening my knowledge in Cybersecurity and Machine Learning.",
-        "statsExperience": "Years of Experience",
-        "statsProjects": "Projects Delivered",
-        "statsClients": "Clients",
-        "deliverTitle": "What I deliver",
-        "deliver1": "Scalable and secure web applications",
-        "deliver2": "Well-documented and tested APIs",
-        "deliver3": "Interfaces focused on usability and performance"
-    },
-    "experience": {
-        "title": "Professional Experience",
-        "subtitle": "Hands-on experience in systems development, aligned with real business needs.",
-        "tixaCategory": "Transport & Logistics"
-    },
-    "education": {
-        "title": "Education & Training",
-        "subtitle": "Solid technical foundation for building modern, scalable, future-driven solutions.",
-        "statusCompleted": "COMPLETED",
-        "statusInProgress": "IN PROGRESS",
-        "statusOngoing": "ONGOING"
-    },
-    "nav": {
-        "home": "Home",
-        "about": "About",
-        "services": "Services",
-        "certificates": "Certificates",
-        "projects": "Projects",
-        "experience": "Experience",
-        "education": "Education",
-        "contact": "Contact"
-    },
-    "skills": {
-        "title": "Skills & Expertise",
-        "subtitle": "Technologies applied in modern, secure and scalable systems.",
-        "prev": "Previous",
-        "next": "Next"
-    },
-    "projects": {
-        "title": "Projects",
-        "subtitle": "Projects focused on solid architecture, security and modern experience.",
-        "featured": "Featured",
-        "code": "Code",
-        "git": "Git",
-        "items": {
-            "examSimulator": {
-                "title": "DriveTest — Driving Exam Simulator",
-                "description": "Interactive platform to prepare for the driving theory exam, featuring real practice questions, instant feedback and candidate progress tracking."
-            },
-            "secureMessaging": {
-                "title": "🔐 SecureMessaging",
-                "description": "Fullstack application for secure messaging with hybrid encryption (RSA + AES), JWT authentication and X.509 certificate validation."
-            },
-            "newsSystem": {
-                "title": "News System",
-                "description": "RESTful API with JWT authentication, Swagger documentation and automated tests using Spring Boot."
-            },
-            "ecommerce": {
-                "title": "Premium E-commerce",
-                "description": "E-commerce platform with cart, checkout and admin dashboard."
-            },
-            "taskManager": {
-                "title": "TaskFlow",
-                "description": "Event and task management with JWT authentication, multi-user support and modern frontend."
-            }
-        }
-    },
-    "certificates": {
-        "title": "Certifications",
-        "subtitle": "Continuous learning, technical specializations and professional validations.",
-        "counter": "of",
-        "view": "View",
-        "items": {
-            "cert1": "Applied Personal Skills",
-            "cert2": "Ready to Work – Absa",
-            "cert3": "Complete Java – Object-Oriented Programming",
-            "cert4": "Computer Systems & Networks",
-            "cert5": "Data Science & AI Fundamentals",
-            "cert6": "HCIA-Datacom V1.0 – Huawei",
-            "cert7": "Complete Web Development"
-        }
-    },
-    "services": {
-        "title": "Professional Services",
-        "subtitle": "Modern, scalable and results-driven technical solutions.",
-        "learnMore": "Learn more",
-        "items": {
-            "fullstack": {
-                "title": "Full-Stack Development",
-                "description": "Complete web applications focused on performance, scalability and modern best practices."
-            },
-            "api": {
-                "title": "APIs & Back-end",
-                "description": "Robust, secure and scalable REST APIs with well-defined architectures."
-            },
-            "uiux": {
-                "title": "UI / UX Engineering",
-                "description": "Modern, accessible and highly responsive interfaces focused on user experience."
-            },
-            "consulting": {
-                "title": "Technical Consulting",
-                "description": "Strategic support in technical decisions, architecture and product evolution."
-            },
-            "mobile": {
-                "title": "Mobile-First Development",
-                "description": "Interfaces designed to work perfectly on any device, from smartphones to large screens."
-            },
-            "devops": {
-                "title": "DevOps & Deployment",
-                "description": "CI/CD pipelines, cloud infrastructure and automated deployments for reliable delivery."
-            }
-        }
-    },
-    "contact": {
-        "title": "Let's Talk",
-        "subtitle": "Ready to transform ideas into solid digital solutions.",
-        "location": "Location",
-        "locationValue": "Matola, Maputo · Mozambique",
-        "email": "Email",
-        "phone": "Phone",
-        "namePlaceholder": "Your name",
-        "emailPlaceholder": "Your email",
-        "messagePlaceholder": "Your message",
-        "send": "SEND MESSAGE",
-        "sending": "SENDING…",
-        "successMsg": "Message sent successfully",
-        "errorMsg": "An error occurred while sending. Please try again later."
-    },
-    "footer": {
-        "rights": "All rights reserved"
+    "onRequest": "On request",
+    "all": "All"
+  },
+  "certificates": {
+    "title": "Certifications",
+    "subtitle": "Continuous learning, technical specializations and professional validations.",
+    "counter": "of",
+    "view": "View",
+    "items": {
+      "cert1": "Applied Personal Skills · Nov 2025",
+      "cert2": "Ready to Work (Absa) · 2025",
+      "cert3": "Complete Java: Object-Oriented Programming · Jun 2024",
+      "cert4": "Computer Systems, Computer Repair, Programming and Network Administration · Apr 2022",
+      "cert5": "Data Science & AI Fundamentals · Nov 2025",
+      "cert6": "HCIA-Datacom V1.0 (Huawei) · Jul 2024",
+      "cert7": "Complete Web Development · Nov 2025",
+      "cert8": "CompTIA SecAI+ Certification Masterclass (2h) · Feb 2026",
+      "cert9": "2nd Colloquium on AI and Education (20h) · Sep 2025",
+      "cert10": "Grow Your Opportunities: Entering the Job Market (Absa) · Dec 2026"
     }
+  },
+  "services": {
+    "title": "Professional Services",
+    "subtitle": "Modern, scalable and results-driven technical solutions.",
+    "learnMore": "Learn more",
+    "items": {
+      "fullstack": {
+        "title": "Full-Stack Development",
+        "description": "Complete web applications focused on performance, scalability and modern best practices."
+      },
+      "api": {
+        "title": "APIs & Back-end",
+        "description": "Robust, secure and scalable REST APIs with well-defined architectures."
+      },
+      "uiux": {
+        "title": "UI / UX Engineering",
+        "description": "Modern, accessible and highly responsive interfaces focused on user experience."
+      },
+      "consulting": {
+        "title": "Technical Consulting",
+        "description": "Strategic support in technical decisions, architecture and product evolution."
+      },
+      "mobile": {
+        "title": "Mobile-First Development",
+        "description": "Interfaces designed to work perfectly on any device, from smartphones to large screens."
+      },
+      "devops": {
+        "title": "DevOps & Deployment",
+        "description": "CI/CD pipelines, cloud infrastructure and automated deployments for reliable delivery."
+      },
+      "analysis": {
+        "title": "Systems Analysis & Modeling",
+        "description": "Requirements analysis, UML modeling and technical documentation before building."
+      },
+      "support": {
+        "title": "Maintenance & Support",
+        "description": "Fixing, updating and evolving systems already in use."
+      }
+    }
+  },
+  "contact": {
+    "title": "Let's Talk",
+    "subtitle": "Ready to transform ideas into solid digital solutions.",
+    "location": "Location",
+    "locationValue": "Matola, Maputo · Mozambique",
+    "email": "Email",
+    "phone": "Phone",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "Your email",
+    "messagePlaceholder": "Your message",
+    "send": "SEND MESSAGE",
+    "sending": "SENDING…",
+    "successMsg": "Message sent successfully",
+    "errorMsg": "Your message could not be sent.",
+    "mailFallback": "Send with your email app",
+    "queuedMsg": "Got it! Your message is being sent…",
+    "invalidMsg": "Please fill in all fields."
+  },
+  "footer": {
+    "rights": "All rights reserved"
+  },
+  "palette": {
+    "open": "FAQ",
+    "title": "Frequently asked questions",
+    "close": "Close",
+    "copy": "Copy my email",
+    "copied": "Email copied",
+    "faq": [
+      "What experience do you have?",
+      "Which technologies do you use?",
+      "What can you do for my project?",
+      "What have you built?",
+      "What is your education?",
+      "Which certificates do you have?",
+      "How can I reach you?"
+    ]
+  }
 }
