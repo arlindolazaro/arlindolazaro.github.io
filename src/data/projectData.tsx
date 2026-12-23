@@ -42,8 +42,8 @@ export const projects: Project[] = [
       { name: 'TypeScript', icon: <SiTypescript />, color: 'text-blue-300' },
       { name: 'Tailwind CSS', icon: <SiTailwindcss />, color: 'text-cyan-400' },
     ],
+    private: true,
     image: '/images/ticketflow.webp',
-    githubUrl: 'https://github.com/arlindolazaro/ticketflow-web',
   },
   {
     titleKey: 'projects.items.examSimulator.title',
