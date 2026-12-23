@@ -13,6 +13,7 @@ const CommandPalette = () => {
   const { language } = useLanguageContext();
   const dialog = useRef<HTMLDialogElement>(null);
   const [copied, setCopied] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const faq = t('palette.faq', { returnObjects: true }) as string[];
 
   const open = () => {
@@ -28,8 +29,15 @@ const CommandPalette = () => {
         open();
       }
     };
+    const onScroll = () => setScrolled(window.scrollY > 120);
+
+    onScroll();
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const goTo = (target: string) => {
@@ -49,13 +57,17 @@ const CommandPalette = () => {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={open}
-        className="fixed bottom-4 right-4 z-50 rounded-full bg-[var(--lime)] text-[var(--on-accent)] text-sm font-semibold px-5 py-3 shadow-lg hover:scale-105 transition-transform"
-      >
-        {t('palette.open')} <kbd className="hidden sm:inline ml-2 text-xs opacity-70">Ctrl K</kbd>
-      </button>
+      {scrolled && (
+        <button
+          type="button"
+          onClick={open}
+          aria-label={t('palette.open')}
+          className={`fixed bottom-4 right-4 z-50 h-12 rounded-full bg-[var(--lime)] text-[var(--on-accent)] text-sm font-semibold shadow-lg transition-all duration-300 hover:scale-105 sm:px-5 sm:w-auto w-12 ${scrolled ? 'opacity-100 translate-y-0' : 'pointer-events-none opacity-0 translate-y-4'}`}
+        >
+          <span className="sm:hidden" aria-hidden="true">?</span>
+          <span className="hidden sm:inline">{t('palette.open')} <kbd className="ml-2 text-xs opacity-70">Ctrl K</kbd></span>
+        </button>
+      )}
 
       <dialog
         ref={dialog}
