@@ -68,7 +68,7 @@
       },
       "ecommerce": {
         "title": "Electronics Store",
-        "description": "Plataforma e-commerce com carrinho, checkout e painel administrativo."
+        "description": "Gestão de uma loja de electrónicos: produtos, vendas, compras, inventário e relatórios."
       },
       "sigep": {
         "title": "SIGEP: Sistema de Gestão Escolar",
@@ -87,6 +87,13 @@
         "description": "Frontend em React e TypeScript para consultar eventos, registar participantes e gerir eventos como organizador, consumindo uma API HTTP."
       }
     },
+    "details": "Ver detalhes",
+    "close": "Fechar",
+    "features": "Funcionalidades",
+    "tech": "Tecnologias",
+    "codeApi": "Código API",
+    "codeWeb": "Código Web",
+    "visit": "Ver site",
     "onRequest": "Sob consulta",
     "all": "Todos"
   },
