@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FaGithub, FaExternalLinkAlt, FaLock } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { FaExternalLinkAlt } from 'react-icons/fa';
 import type { Project } from '../../../data/projectData';
+import { ProjectActions } from './ProjectActions';
 
 interface Props { project: Project; large?: boolean; }
 
@@ -90,33 +92,16 @@ export const ProjectCard = ({ project, large }: Props) => {
           ))}
         </div>
 
-        <div className="flex gap-3 mt-auto">
-          {project.private && (
-            <a
-              href="#contact"
-              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[var(--lime)] text-[var(--on-accent)] text-xs font-bold hover:brightness-110 transition-all"
-            >
-              <FaLock /> {t('projects.onRequest')}
-            </a>
-          )}
-          {project.githubUrl && <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--lime)]/40 text-xs font-medium transition-colors"
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+          <Link
+            to={`/projectos/${project.slug}`}
+            // voltar atrás regressa aos projectos e não ao topo
+            onClick={() => window.history.replaceState(window.history.state, '', '#projects')}
+            className="text-sm font-semibold text-[var(--lime)] hover:underline"
           >
-            <FaGithub /> {t('projects.code')}
-          </a>}
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[var(--lime)] text-[var(--on-accent)] text-xs font-bold hover:brightness-110 transition-colors"
-            >
-              <FaExternalLinkAlt /> Demo
-            </a>
-          )}
+            {t('projects.details')} →
+          </Link>
+          <ProjectActions project={project} />
         </div>
       </div>
     </motion.article>
