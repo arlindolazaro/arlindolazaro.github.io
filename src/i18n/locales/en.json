@@ -63,8 +63,8 @@
         "description": "Fullstack application for secure messaging with hybrid encryption (RSA + AES), JWT authentication and X.509 certificate validation."
       },
       "newsSystem": {
-        "title": "News Management API",
-        "description": "Spring Boot REST API for news, categories, comments and reactions, with JWT authentication, access roles and MySQL."
+        "title": "Índico Diário",
+        "description": "Mozambique news aggregator with sections, search, videos, saved stories, Portuguese and English, and light or dark theme."
       },
       "ecommerce": {
         "title": "Electronics Store",

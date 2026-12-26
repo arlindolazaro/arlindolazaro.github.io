@@ -1,4 +1,4 @@
-import { FaCode, FaJava, FaLaravel, FaPhp, FaPython, FaReact } from 'react-icons/fa';
+import { FaCode, FaJava, FaLaravel, FaPhp, FaPython, FaReact, FaVuejs } from 'react-icons/fa';
 import { SiSpringboot, SiTailwindcss, SiMysql, SiPostgresql, SiTypescript, SiDotnet, SiSqlite } from 'react-icons/si';
 import type { ReactElement } from 'react';
 
@@ -87,11 +87,11 @@ export const projects: Project[] = [
     titleKey: 'projects.items.newsSystem.title',
     descriptionKey: 'projects.items.newsSystem.description',
     stack: [
-      { name: 'Java', icon: <FaJava />, color: 'text-red-400' },
-      { name: 'Spring Boot', icon: <SiSpringboot />, color: 'text-green-400' },
-      { name: 'MySQL', icon: <SiMysql />, color: 'text-blue-400' },
+      { name: 'Nuxt', icon: <FaVuejs />, color: 'text-green-400' },
+      { name: 'Vue', icon: <FaVuejs />, color: 'text-green-400' },
     ],
-    githubUrl: 'https://github.com/arlindolazaro/news-management-api',
+    githubUrl: 'https://github.com/arlindolazaro/news-management-web',
+    image: '/images/indico.webp',
   },
   {
     titleKey: 'projects.items.ecommerce.title',

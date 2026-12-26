@@ -63,8 +63,8 @@
         "description": "Aplicação fullstack para mensagens seguras com criptografia híbrida (RSA + AES), autenticação JWT e validação de certificados X.509."
       },
       "newsSystem": {
-        "title": "News Management API",
-        "description": "API REST em Spring Boot para notícias, categorias, comentários e reacções, com autenticação JWT, perfis de acesso e MySQL."
+        "title": "Índico Diário",
+        "description": "Agregador de notícias de Moçambique, com secções, pesquisa, vídeos, notícias guardadas, português e inglês e tema claro ou escuro."
       },
       "ecommerce": {
         "title": "Electronics Store",
