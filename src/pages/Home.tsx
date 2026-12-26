@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { MotionConfig, motion, useScroll } from 'framer-motion';
 import CommandPalette from '../components/common/CommandPalette';
 import Header from '../components/sections/Header/Header';
@@ -24,6 +25,15 @@ const SectionLoader = () => (
 
 export const Home = () => {
   const { scrollYProgress } = useScroll();
+  const { hash } = useLocation();
+
+  // Regresso de uma página de projecto: as secções carregam aos poucos, por isso acerta-se mais de uma vez
+  useEffect(() => {
+    if (!hash) return;
+    const timers = [100, 600, 1200].map((ms) =>
+      window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' }), ms));
+    return () => timers.forEach(window.clearTimeout);
+  }, [hash]);
   return (
   <MotionConfig reducedMotion="user">
   <motion.div aria-hidden className="fixed top-0 inset-x-0 h-[3px] bg-[var(--lime)] origin-left z-[60]" style={{ scaleX: scrollYProgress }} />
