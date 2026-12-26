@@ -94,6 +94,10 @@
     "codeApi": "API code",
     "codeWeb": "Web code",
     "visit": "Visit site",
+    "challenge": "The challenge",
+    "solution": "The solution",
+    "ctaTitle": "Need a system like this?",
+    "ctaText": "Tell me what you want to solve.",
     "onRequest": "On request",
     "all": "All"
   },
