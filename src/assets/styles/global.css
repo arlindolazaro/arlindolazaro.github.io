@@ -133,3 +133,11 @@ button {
 /* Cada secção começa logo abaixo do cabeçalho: compensa o espaçamento superior (py-24 / py-28) */
 section[id] { scroll-margin-top: 0.5rem; }
 section#education { scroll-margin-top: -0.5rem; }
+
+/* No telemóvel os textos corridos ficam justificados; os centrados mantêm-se */
+@media (max-width: 640px) {
+  main p:not(.text-center, .text-center p, .uppercase) {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
