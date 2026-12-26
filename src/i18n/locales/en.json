@@ -68,7 +68,7 @@
       },
       "ecommerce": {
         "title": "Electronics Store",
-        "description": "E-commerce platform with cart, checkout and admin dashboard."
+        "description": "Electronics store management: products, sales, purchases, inventory and reports."
       },
       "sigep": {
         "title": "SIGEP: School Management System",
@@ -87,6 +87,13 @@
         "description": "React and TypeScript frontend to browse events, register attendees and manage events as an organiser, consuming an HTTP API."
       }
     },
+    "details": "View details",
+    "close": "Close",
+    "features": "Features",
+    "tech": "Technologies",
+    "codeApi": "API code",
+    "codeWeb": "Web code",
+    "visit": "Visit site",
     "onRequest": "On request",
     "all": "All"
   },
