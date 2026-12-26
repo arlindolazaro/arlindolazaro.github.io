@@ -11,6 +11,7 @@ const Header = () => {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const paths = NAV_ITEMS.map(i => i.path);
@@ -19,7 +20,15 @@ const Header = () => {
   const current = manualActive ?? activeSection;
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 20);
+    let last = window.scrollY;
+    const fn = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      // no telemóvel: esconde ao descer e volta ao subir
+      if (Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 80);
+      last = y;
+    };
     window.addEventListener('scroll', fn, { passive: true });
     return () => window.removeEventListener('scroll', fn);
   }, []);
@@ -61,7 +70,7 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${hidden && !menuOpen ? 'max-md:-translate-y-full focus-within:translate-y-0' : ''} ${scrolled
         ? 'bg-[var(--black)]/90 backdrop-blur-xl border-b border-[var(--border)]'
         : 'bg-transparent'
         }`}
