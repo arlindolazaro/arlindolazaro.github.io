@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import ProjectPage from './pages/ProjectPage';
 import Preloader from './components/common/Preloader';
 import { Home } from './pages/Home';
 import { ThemeProvider } from './context/ThemeContext';
@@ -22,7 +24,12 @@ const App = () => {
   <ThemeProvider>
     <LanguageProvider>
       <Preloader />
-      <Home />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/projectos/:slug" element={<ProjectPage />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </BrowserRouter>
     </LanguageProvider>
   </ThemeProvider>
   );
