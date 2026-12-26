@@ -114,5 +114,6 @@ export const projects: Project[] = [
       { name: 'Tesseract OCR', icon: <FaCode />, color: 'text-cyan-400' },
     ],
     githubUrl: 'https://github.com/arlindolazaro/pdf-ocr-to-word',
+    image: '/images/converter.webp'
   },
 ];
