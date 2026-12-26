@@ -95,12 +95,19 @@ const Header = () => {
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
-            className={`px-5 py-2 rounded-full text-sm font-semibold tracking-widest uppercase transition-all duration-200 ${menuOpen
+            aria-label="Menu"
+            className={`flex h-10 w-10 items-center justify-center md:h-auto md:w-auto md:px-5 md:py-2 rounded-full text-sm font-semibold tracking-widest uppercase transition-all duration-200 ${menuOpen
               ? 'bg-[var(--lime)] text-[var(--on-accent)]'
               : 'bg-[var(--border)] text-[var(--text)] hover:bg-[var(--lime)] hover:text-[var(--on-accent)]'
               }`}
           >
-            {menuOpen ? 'FECHAR' : 'MENU'}
+            {/* telemóvel: ícone hambúrguer que se transforma em X */}
+            <span aria-hidden="true" className="relative block h-3.5 w-5 md:hidden">
+              <span className={`absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 ${menuOpen ? 'top-1.5 rotate-45' : 'top-0'}`} />
+              <span className={`absolute left-0 top-1.5 h-0.5 w-full rounded-full bg-current transition-opacity duration-200 ${menuOpen ? 'opacity-0' : 'opacity-100'}`} />
+              <span className={`absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 ${menuOpen ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+            </span>
+            <span className="hidden md:inline">{menuOpen ? 'FECHAR' : 'MENU'}</span>
           </button>
         </div>
       </div>
