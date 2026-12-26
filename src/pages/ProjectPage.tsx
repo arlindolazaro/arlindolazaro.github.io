@@ -27,7 +27,7 @@ const ProjectPage = () => {
   }, [title]);
 
   if (!project) return <Navigate to="/#projects" replace />;
-  const { overview, features } = project.details[language];
+  const { tagline, challenge, overview, features } = project.details[language];
 
   return (
     <main className="min-h-screen bg-[var(--black)] text-[var(--text)]">
@@ -44,34 +44,54 @@ const ProjectPage = () => {
       </header>
 
       <article className="mx-auto max-w-5xl px-6 py-10 sm:py-16">
-        <h1 className="text-3xl sm:text-5xl font-black leading-tight">{title}</h1>
-        <p className="mt-4 mb-6 max-w-3xl text-base sm:text-lg text-[var(--muted)] leading-relaxed">{overview}</p>
+        <p className={heading}>{title}</p>
+        <h1 className="max-w-3xl text-3xl sm:text-5xl font-black leading-tight">{tagline}</h1>
+        <div className="mt-8 mb-8 grid gap-4 sm:grid-cols-2">
+          <section className="rounded-2xl border border-[var(--border)] p-5">
+            <h2 className={heading}>{t('projects.challenge')}</h2>
+            <p className="leading-relaxed text-[var(--muted)]">{challenge}</p>
+          </section>
+          <section className="rounded-2xl border border-[var(--lime)] bg-[var(--surface)] p-5">
+            <h2 className={heading}>{t('projects.solution')}</h2>
+            <p className="leading-relaxed">{overview}</p>
+          </section>
+        </div>
         <ProjectActions project={project} />
 
         {project.image && (
           <img src={project.image} alt={title} className="mt-10 w-full rounded-2xl border border-[var(--border)]" />
         )}
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[2fr_1fr]">
-          <section>
-            <h2 className={heading}>{t('projects.features')}</h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {features.map((f) => (
-                <li key={f} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed">{f}</li>
-              ))}
-            </ul>
-          </section>
-          <section>
-            <h2 className={heading}>{t('projects.tech')}</h2>
-            <ul className="flex flex-wrap gap-2">
-              {project.stack.map((tech) => (
-                <li key={tech.name} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm">
-                  <span className="text-[var(--lime)]">{tech.icon}</span> {tech.name}
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
+        <section className="mt-14">
+          <h2 className={heading}>{t('projects.features')}</h2>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map(([name, text]) => (
+              <li key={name} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+                <h3 className="mb-1 font-bold">{name}</h3>
+                <p className="text-sm leading-relaxed text-[var(--muted)]">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-12">
+          <h2 className={heading}>{t('projects.tech')}</h2>
+          <ul className="flex flex-wrap gap-2">
+            {project.stack.map((tech) => (
+              <li key={tech.name} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm">
+                <span className="text-[var(--lime)]">{tech.icon}</span> {tech.name}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-14 rounded-2xl bg-[var(--lime)] p-6 sm:p-10 text-[var(--on-accent)]">
+          <h2 className="text-2xl sm:text-3xl font-black">{t('projects.ctaTitle')}</h2>
+          <p className="mt-2 mb-5">{t('projects.ctaText')}</p>
+          <Link to="/#contact" className="inline-flex rounded-full bg-[var(--black)] px-5 py-2.5 text-sm font-semibold text-[var(--text)]">
+            {t('hero.contactMe')} →
+          </Link>
+        </section>
       </article>
     </main>
   );
