@@ -155,7 +155,7 @@ export const projects: Project[] = [
       { name: 'Vue', icon: <FaVuejs />, color: 'text-green-400' },
     ],
     private: true,
-    demoUrl: 'https://indico-diario.vercel.app/',
+    demoUrl: 'https://indicodiario.online/',
     image: '/images/indico.webp',
   },
   {
