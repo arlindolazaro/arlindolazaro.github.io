@@ -169,11 +169,12 @@
     "emailPlaceholder": "Seu email",
     "messagePlaceholder": "Sua mensagem",
     "send": "ENVIAR MENSAGEM",
-    "sending": "ENVIANDO…",
-    "successMsg": "Mensagem enviada com sucesso",
-    "errorMsg": "Não foi possível enviar.",
+    "sending": "A ENVIAR…",
+    "successMsg": "Obrigado pelo seu contacto. Responderei para o email que indicou.",
+    "errorMsg": "Não foi possível enviar a mensagem.",
     "mailFallback": "Enviar pelo seu email",
-    "queuedMsg": "Recebido! A sua mensagem está a ser enviada…",
+    "successTitle": "Mensagem enviada",
+    "sendAnother": "Enviar outra mensagem",
     "invalidMsg": "Preencha todos os campos."
   },
   "footer": {

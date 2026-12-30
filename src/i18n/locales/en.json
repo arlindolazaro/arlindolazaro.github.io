@@ -170,10 +170,11 @@
     "messagePlaceholder": "Your message",
     "send": "SEND MESSAGE",
     "sending": "SENDING…",
-    "successMsg": "Message sent successfully",
+    "successMsg": "Thank you for getting in touch. I will reply to the email you provided.",
     "errorMsg": "Your message could not be sent.",
     "mailFallback": "Send with your email app",
-    "queuedMsg": "Got it! Your message is being sent…",
+    "successTitle": "Message sent",
+    "sendAnother": "Send another message",
     "invalidMsg": "Please fill in all fields."
   },
   "footer": {

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FaPaperPlane, FaCheck } from 'react-icons/fa';
@@ -54,14 +54,13 @@ const ContactForm = () => {
   const uid = useId();
   const [data, setData] = useState(EMPTY);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'invalid'>('idle');
-  const failed = useRef<typeof EMPTY | null>(null);
   const sending = status === 'sending';
   const [msgFocused, setMsgFocused] = useState(false);
 
   const MAX_MESSAGE = 500;
   const msgActive = msgFocused || data.message.length > 0;
 
-  // Feedback imediato: o FormSubmit pode demorar, por isso o envio segue em segundo plano.
+  // Os campos só são limpos depois de o FormSubmit confirmar o envio.
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (status === 'sending' || data.honey) return;
@@ -69,21 +68,14 @@ const ContactForm = () => {
     if (!sent.name || !sent.email || !sent.message) return setStatus('invalid');
 
     setStatus('sending');
-    setData(EMPTY);
-    failed.current = sent;
     try {
-      setStatus((await sendContact(sent)) ? 'sent' : 'error');
+      const ok = await sendContact(sent);
+      if (ok) setData(EMPTY);
+      setStatus(ok ? 'sent' : 'error');
     } catch {
       setStatus('error');
     }
   };
-
-  // Se falhar, devolve o texto ao formulário (sem apagar algo novo que já tenha sido escrito).
-  useEffect(() => {
-    if (status !== 'error' || !failed.current) return;
-    const previous = failed.current;
-    setData((d) => (d.name || d.email || d.message ? d : previous));
-  }, [status]);
 
   return (
     <motion.div
@@ -92,6 +84,27 @@ const ContactForm = () => {
       viewport={{ once: true }}
       className="relative"
     >
+      {status === 'sent' ? (
+        <motion.div
+          role="status"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl px-6 py-10 flex flex-col items-center text-center gap-3"
+        >
+          <span className="w-12 h-12 rounded-full bg-[var(--lime)] text-[var(--on-accent)] flex items-center justify-center">
+            <FaCheck />
+          </span>
+          <p className="text-lg font-semibold text-[var(--text)]">{t('contact.successTitle')}</p>
+          <p className="text-sm text-[var(--muted)]">{t('contact.successMsg')}</p>
+          <button
+            type="button"
+            onClick={() => setStatus('idle')}
+            className="mt-2 border border-[var(--border)] rounded-lg px-4 py-2 text-sm font-semibold text-[var(--text)]"
+          >
+            {t('contact.sendAnother')}
+          </button>
+        </motion.div>
+      ) : (
       <form
         onSubmit={submit}
         className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-4 sm:space-y-6 transition-all duration-300"
@@ -152,12 +165,6 @@ const ContactForm = () => {
         </div>
 
         <div role="status" aria-live="polite" className="text-sm empty:hidden">
-          {(status === 'sending' || status === 'sent') && (
-            <p className="flex items-center gap-2 text-[var(--text)]">
-              <FaCheck className="text-[var(--lime)]" />
-              {t(status === 'sent' ? 'contact.successMsg' : 'contact.queuedMsg')}
-            </p>
-          )}
           {status === 'invalid' && <p className="text-red-500">{t('contact.invalidMsg')}</p>}
           {status === 'error' && (
             <p className="text-red-500">
@@ -209,6 +216,7 @@ const ContactForm = () => {
           </AnimatePresence>
         </motion.button>
       </form>
+      )}
     </motion.div>
   );
 };
